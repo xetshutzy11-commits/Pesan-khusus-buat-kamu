@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Untukmu, Sayang — Kartu Cinta Interaktif 💌</title>
+  <meta name="description" content="Halaman interaktif berisi surat cinta, teddy bear, musik, dan banyak efek manis untuk membuat pasangan terharu."/>
+  <style>
+    /* ===========================================================
+       Super Deluxe Romantic Card (single-file)
+       - ~500+ lines (CSS + JS inline)
+       - kawaii, soft gradients, animations
+       - Teddy bear, flying letters, typewriter, confetti, fireworks
+       =========================================================== */
+
+    /* ---------- RESET ---------- */
+    :root{
+      --pink-1:#ffeef6;
+      --pink-2:#ffd6e6;
+      --accent1:#ff4d6d;
+      --accent2:#ff9ec4;
+      --muted:#6b4350;
+      --glass: rgba(255,255,255,0.7);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(120deg, #fff7fb 0%, #fff2f7 50%, #fffaf8 100%);
+      color: var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      padding: 28px;
+    }
+
+    /* ---------- LAYOUT ---------- */
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap: 24px;
+      align-items: start;
+      min-height: calc(100vh - 56px);
+    }
+
+    @media (max-width:1024px){
+      .wrap{ grid-template-columns: 1fr; padding-bottom:60px }
+    }
+
+    /* ---------- LEFT: MAIN CARD ---------- */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,249,252,0.9) 100%);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(142,57,93,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle animated ornament */
+    .card::before{
+      content:"";
+      position:absolute;
+      right:-20%;
+      top:-10%;
+      width:60%;
+      height:120%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,150,180,0.14), transparent 25%);
+      transform: rotate(-18deg);
+      pointer-events:none;
+    }
+
+    .card-header{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand .logo{
+      width:56px;height:56px;border-radius:12px;
+      background: linear-gradient(135deg,var(--accent2),var(--accent1));
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:800;font-size:22px;
+      box-shadow:0 12px 30px rgba(255,77,109,0.12);
+    }
+    .brand h3{font-size:18px;color:var(--muted);letter-spacing:0.2px}
+
+    .controls { display:flex; gap:10px; align-items:center; }
+
+    .chip{
+      background: linear-gradient(180deg,#fff,#fff2f6);
+      border-radius:10px;padding:8px 12px;font-weight:700;color:#b33a5f;
+      box-shadow:0 6px 20px rgba(200,100,140,0.04);
+    }
+
+    h1.title{
+      font-family:"Dancing Script", "Great Vibes", cursive;
+      font-size:44px;color:#b12b56;margin:14px 0 6px;line-height:1.02;
+      text-shadow: 0 2px 0 rgba(255,255,255,0.6);
+    }
+
+    p.lead{
+      font-size:16px;color:#6b2a45;margin-bottom:16px;
+    }
+
+    .quote{
+      background: linear-gradient(90deg, rgba(255,250,250,0.6), rgba(255,245,250,0.6));
+      border-radius:12px;padding:14px;border:1px dashed rgba(255,90,140,0.12);
+      color:#6c2740;margin-bottom:18px;font-weight:600;
+    }
+
+    /* ---------- TYPED PREVIEW ---------- */
+    .preview-card{
+      margin-top:10px;
+      background: linear-gradient(180deg,#fff,#fffdfb);
+      border-radius:14px;padding:14px;border:1px solid rgba(0,0,0,0.03);
+      box-shadow: 0 8px 30px rgba(165,80,120,0.03);
+    }
+    .typed{
+      font-size:18px;color:#4d2638;min-height:76px;white-space:pre-wrap;line-height:1.45;
+    }
+
+    /* ---------- CTA ROW ---------- */
+    .cta{
+      margin-top:16px;display:flex;gap:12px;align-items:center;
+    }
+    .btn{
+      border:none;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer;
+      box-shadow:0 10px 30px rgba(255,80,135,0.06);transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:active{transform:translateY(2px)}
+    .btn-primary{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:white}
+    .btn-outline{background:transparent;border:1px solid rgba(179,25,69,0.08);color:#7a2b46}
+
+    .small-muted{font-size:13px;color:#905166;margin-left:6px}
+
+    /* ---------- FORM: personalize ---------- */
+    .personalize{
+      display:flex;gap:12px;margin-top:18px;align-items:center;
+    }
+    .personalize input[type="text"]{
+      flex:1;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.05);
+      font-size:15px;
+    }
+    .personalize textarea{
+      width:100%;min-height:120px;padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.05);
+      margin-top:10px;font-size:15px;resize:vertical;
+    }
+
+    /* ---------- RIGHT: SIDE PANEL (teddy + controls) ---------- */
+    .side{
+      position:relative;padding:18px;border-radius:18px;background:linear-gradient(180deg,#fff,#fff8fb);
+      box-shadow:0 18px 40px rgba(183,80,130,0.06);border:1px solid rgba(200,120,150,0.04);
+      display:flex;flex-direction:column;align-items:center;gap:12px;
+    }
+
+    .teddy-stage{
+      width:100%;display:flex;align-items:center;justify-content:center;padding:8px;
+    }
+    .teddy-card{
+      width:340px;height:340px;border-radius:18px;background:radial-gradient(circle at 25% 20%, #fffaf6, #fff0f6 45%, #ffe7f2 100%);
+      display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 18px 40px rgba(183,80,130,0.12);
+      transition:transform .35s ease;
+    }
+    .teddy-card:hover{transform:translateY(-8px) rotate(-1deg)}
+
+    .ribbon{
+      position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:white;padding:8px 18px;border-radius:999px;font-weight:800;box-shadow:0 8px 20px rgba(255,80,135,0.12)
+    }
+
+    /* teddy SVG style */
+    .teddy-svg{width:78%;height:auto;display:block}
+
+    /* music controls */
+    .music-row{display:flex;gap:10px;align-items:center;margin-top:6px}
+    .music-btn{padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff3f6);border:1px solid rgba(220,120,160,0.08);cursor:pointer;font-weight:700;color:#a3315a}
+    .volume{display:flex;gap:6px;align-items:center;padding:8px;border-radius:10px;background:white;border:1px solid rgba(0,0,0,0.03)}
+
+    /* share row */
+    .share{display:flex;gap:10px;align-items:center;margin-top:6px}
+    .icon-btn{width:46px;height:46px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff4f7);display:flex;align-items:center;justify-content:center;border:1px solid rgba(220,120,160,0.06);cursor:pointer}
+
+    /* ---------- FLOAT LAYER: hearts, letters, sparkles ---------- */
+    .float-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+    .heart, .letter, .sparkle, .confetti{position:absolute;pointer-events:none}
+
+    /* heart animation */
+    .heart{font-size:20px;animation:heartFloat linear infinite;opacity:0}
+    @keyframes heartFloat{
+      0%{transform:translateY(0) scale(0.8);opacity:0;}
+      10%{opacity:1;transform:translateY(-32px) scale(1.05)}
+      70%{opacity:0.95;transform:translateY(-240px) scale(1.05)}
+      100%{opacity:0;transform:translateY(-420px) scale(0.8)}
+    }
+
+    .letter{font-size:28px;animation:letterFly linear infinite;opacity:0}
+    @keyframes letterFly{
+      0%{transform:translateY(0) rotate(0);opacity:0}
+      10%{opacity:1;transform:translateY(-18px) rotate(-6deg)}
+      80%{opacity:0.9;transform:translateY(-260px) rotate(18deg)}
+      100%{opacity:0;transform:translateY(-420px) rotate(36deg)}
+    }
+
+    .sparkle{font-size:14px;animation:sparkle linear infinite;opacity:0}
+    @keyframes sparkle{0%{transform:scale(.6);opacity:0}40%{transform:scale(1.2);opacity:1}100%{transform:scale(.6);opacity:0}}
+
+    .confetti{width:10px;height:18px;border-radius:2px;opacity:0;animation:confettiFall linear infinite}
+    @keyframes confettiFall{0%{transform:translateY(-10vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+    /* ---------- MODAL: LETTER ---------- */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,12,18,0.42);z-index:20;opacity:0;visibility:hidden;transition:opacity .28s ease, visibility .28s; padding:20px}
+    .modal.open{opacity:1;visibility:visible}
+    .modal-card{width:100%;max-width:920px;border-radius:16px;background:linear-gradient(180deg,#fff,#fff7fb);padding:26px;box-shadow:0 30px 80px rgba(18,10,26,0.5)}
+    .modal-header{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+    .modal-header h2{font-family:"Dancing Script",cursive;color:#b12b56;font-size:30px}
+    .modal-body{max-height:60vh;overflow:auto;padding-right:8px}
+    .typewriter{white-space:pre-wrap;font-size:18px;color:#452433;line-height:1.7;min-height:60px}
+
+    .modal-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:14px}
+
+    /* ---------- FOOTER ---------- */
+    .footer{margin-top:14px;text-align:center;color:#7b4b5f;font-size:13px}
+
+    /* ---------- SMALL UTILITIES ---------- */
+    .mt-12{margin-top:12px}.muted{color:#8a5a6f;font-size:13px}.center{text-align:center}
+
+    /* ---------- fun shake animation ---------- */
+    @keyframes shake {
+      0%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}100%{transform:translateX(0)}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- MAIN CARD -->
+    <section class="card" aria-labelledby="heading">
+      <div class="card-header">
+        <div class="brand">
+          <div class="logo">💌</div>
+          <div>
+            <h3 id="heading">Untuk Orang Spesialku</h3>
+            <div class="muted">Sebuah kejutan kecil yang dibuat dengan cinta khusus buat kamuuu</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="chip" id="timeChip">Hari ini • <span id="todayDate"></span></div>
+          <button class="btn btn-outline" id="saveBtn" title="Simpan surat sebagai gambar">Simpan Gambar</button>
+        </div>
+      </div>
+
+      <h1 class="title" id="heroTitle">Hai, <span id="toName">Ria Oktavia Saputri</span> 💖</h1>
+      <p class="lead">Buka surat ini, dan biarkan hatimu meleleh sedikit—aku mengirimkan pelukan lewat layar ini 🧸</p>
+
+      <div class="quote" id="quoteBox">"Kadang kata doang ga cukup — jadi aku kirim peluk jauh lewat halaman ini. Tarik napas, dan biarkan hatimu meleleh sedikit hihiii." — dengan cinta.</div>
+
+      <div class="preview-card" aria-live="polite">
+        <div id="typedPreview" class="typed">Tekan "Buka Surat" buat baca pesan panjang yang aku tulis buat kamu 💌</div>
+      </div>
+
+      <div class="cta">
+        <button class="btn btn-primary" id="openLetterBtn">Buka Surat 💌</button>
+        <button class="btn btn-outline" id="sendBtn">Kirim hujan Hati 💦</button>
+        <div class="small-muted">Gunakan tombol untuk efek manis</div>
+      </div>
+
+      <!-- personalize -->
+      <div class="personalize mt-12" role="form" aria-label="Kustomisasi pesan">
+        <input type="text" id="inputTo" placeholder="Nama pasangan (contoh: Ria)" />
+        <button class="btn btn-outline" id="applyName">Terapkan Nama</button>
+      </div>
+
+      <div class="mt-12">
+        <label for="customMsg" class="muted">Barangkali ada yang pengen disampein (opsional)</label>
+        <textarea id="customMsg" placeholder="Tulis sesuatu yang manis... (akan ditambahkan sebagai surat)"></textarea>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button class="btn btn-primary" id="saveDraft">Tambahkan ke Koleksi Surat</button>
+          <button class="btn btn-outline" id="clearDraft">Bersihkan</button>
+        </div>
+      </div>
+
+      <div class="mt-12 muted center">Tip: Kamu bisa menyalin link (tombol di panel kanan) lalu kirim ke pasanganmu — buka link akan otomatis menampilkan nama jika kamu tambahkan <code>?to=Nama</code> di URL.</div>
+
+      <!-- floating effects holder -->
+      <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+
+      <div class="footer">Dibuat dengan <strong>💖</strong> sepenuh hati untuk membuat hatinya meleleh 🥺</div>
+    </section>
+
+    <!-- SIDE PANEL: TEDDY + CONTROLS -->
+    <aside class="side" aria-label="Teddy dan kontrol">
+      <div class="teddy-stage">
+        <div class="teddy-card" id="teddyCard" title="Klik teddy untuk pelukan!">
+          <!-- Inlined stylized teddy SVG -->
+          <svg class="teddy-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img">
+            <!-- ears -->
+            <g transform="translate(10,6)">
+              <ellipse cx="50" cy="50" rx="36" ry="40" fill="#f6d1d9" />
+              <ellipse cx="170" cy="50" rx="36" ry="40" fill="#f6d1d9" />
+              <ellipse cx="50" cy="50" rx="40" ry="46" fill="#ffdede" opacity="0.9"/>
+              <ellipse cx="170" cy="50" rx="40" ry="46" fill="#ffdede" opacity="0.9"/>
+            </g>
+
+            <!-- face -->
+            <g transform="translate(0,28)">
+              <ellipse cx="130" cy="140" rx="92" ry="94" fill="#ffdfdf" />
+              <ellipse cx="100" cy="150" rx="14" ry="10" fill="#ff9fb8" opacity="0.95"/>
+              <ellipse cx="160" cy="150" rx="14" ry="10" fill="#ff9fb8" opacity="0.95"/>
+              <circle cx="105" cy="130" r="8" fill="#3b0e1a"/>
+              <circle cx="155" cy="130" r="8" fill="#3b0e1a"/>
+              <ellipse cx="130" cy="150" rx="30" ry="22" fill="#fff4f6" />
+              <path d="M120 150 Q130 160 140 150" stroke="#b12b56" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="130" cy="142" rx="6" ry="5" fill="#b12b56"/>
+              <g transform="translate(110,170)">
+                <path d="M10 4 C10 -4 22 -4 22 4 C22 12 10 20 10 24 C10 20 -2 12 -2 4 C-2 -4 10 -4 10 4 Z" fill="#ff4d6d" opacity="0.95"/>
+              </g>
+            </g>
+          </svg>
+
+          <div class="ribbon">Peluk Daring</div>
+        </div>
+      </div>
+
+      <!-- MUSIC -->
+      <div class="music-row">
+        <div class="music-btn" id="musicToggle">▶️ Putar Musik</div>
+        <div class="volume">
+          <label for="vol" class="muted" style="font-size:12px">Vol</label>
+          <input id="vol" type="range" min="0" max="1" step="0.01" value="0.22" />
+        </div>
+      </div>
+
+      <!-- SHARE -->
+      <div class="share mt-12">
+        <div class="icon-btn" id="copyLink" title="Salin tautan">🔗</div>
+        <div class="icon-btn" id="openFull" title="Full screen surprise">🖼️</div>
+        <div class="icon-btn" id="confettiBtn" title="Confetti">🎉</div>
+      </div>
+
+      <div class="mt-12 muted center">Klik teddy buat efek peluk + suara kecil. Gunakan tombol musik untuk menyalakan/mematikan.</div>
+    </aside>
+  </div>
+
+  <!-- MODAL: LETTER -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div class="modal-header">
+        <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#ffd7e6,#ff9ec4);display:flex;align-items:center;justify-content:center;font-size:28px">💌</div>
+        <h2>Surat Cinta Untukmu</h2>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <div class="typewriter" id="typewriterText" aria-live="polite"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="closeModal">Tutup</button>
+        <button class="btn btn-primary" id="downloadBtn">Unduh Gambar Surat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN AUDIO -->
+  <audio id="bgAudio" loop preload="auto">
+    <!-- default royalty-free loop (replaceable) -->
+    <source src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_662f2c8a29.mp3?filename=soft-piano-110239.mp3" type="audio/mpeg" />
+    <!-- If autoplay blocked, user can click Play -->
+  </audio>
+
+  <script>
+    /* ============================================================
+       JavaScript Interactions & Visual Effects
+       - name from query param ?to=
+       - typed letter modal
+       - floating hearts/letters/confetti/fireworks
+       - music controls + volume
+       - save modal as PNG (SVG foreignObject technique)
+       - copy link, full-screen, personalization
+       ============================================================ */
+
+    // ---------- Utilities ----------
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    // ---------- DOM refs ----------
+    const toNameEl = $('#toName');
+    const typedPreview = $('#typedPreview');
+    const inputTo = $('#inputTo');
+    const applyNameBtn = $('#applyName');
+    const openLetterBtn = $('#openLetterBtn');
+    const modal = $('#modal');
+    const typewriterText = $('#typewriterText');
+    const closeModal = $('#closeModal');
+    const downloadBtn = $('#downloadBtn');
+    const floatLayer = $('#floatLayer');
+    const musicToggle = $('#musicToggle');
+    const bgAudio = $('#bgAudio');
+    const vol = $('#vol');
+    const copyLink = $('#copyLink');
+    const confettiBtn = $('#confettiBtn');
+    const saveBtn = $('#saveBtn');
+    const todayDate = $('#todayDate');
+    const customMsg = $('#customMsg');
+    const saveDraft = $('#saveDraft');
+    const clearDraft = $('#clearDraft');
+    const sendBtn = $('#sendBtn');
+    const teddyCard = $('#teddyCard');
+    const openFull = $('#openFull');
+
+    // ---------- Date setup ----------
+    (function setDate(){
+      const d = new Date();
+      const opt = { year:'numeric', month:'long', day:'numeric' };
+      todayDate.innerText = d.toLocaleDateString('id-ID', opt);
+    })();
+
+    // ---------- Name from query param ----------
+    const urlParams = new URLSearchParams(location.search);
+    const paramName = urlParams.get('to') || urlParams.get('nama') || urlParams.get('name') || '';
+    if(paramName){
+      setRecipient(decodeURIComponent(paramName));
+      inputTo.value = decodeURIComponent(paramName);
+    } else {
+      setRecipient('Sayang');
+    }
+
+    function setRecipient(name){
+      toNameEl.textContent = name || 'Sayang';
+      document.getElementById('heroTitle').querySelector('span').textContent = name || 'Sayang';
+    }
+
+    // ---------- Sample letters ----------
+    const defaultLetters = [
+`Sayangku,
+
+Aku bersyukur bisa kenal sama kamu. Saat matahari terbit atau senja redup, inget kamu selalu bikin aku senyum sendiri. Terima kasih udah bertahan sejauh ini.
+
+Peluk jauh dari aku,
+Yang selalu kangenn kamu ❤️`,
+
+`Untuk cintaku,
+
+Kalo kamu lelah, inget ada aku di sisi kamu. Kita hadepin sama sama, pelan tapi pasti. kalo kamu down, aku bantu berdiri. Aku percaya kamu pasti bisa laluin semua ini.
+
+Selamanya,
+Kamu.`,
+`Dear Riaaa yang cantik,lucu,imut,
+
+Aku bikin ini dari pagi,supaya kamu semangat,maafin kalo aku agak cuek yaaa.
+
+Perasaan aku tetep sama.`,
+`Riaaa,
+
+Jika dunia terasa berat, pejamkan mata dan dengarkan — ada nama kamu di setiap napasku. Aku di sini. Kita di sini.
+
+--`
+    ];
+
+    // maintain a mutable collection
+    const letters = defaultLetters.slice();
+
+    // preview initial
+    typedPreview.textContent = 'Pijit "Buka Surat" buat baca pesan panjang yang aku tulis khusus buat kamu 💌';
+
+    // ---------- Typewriter ----------
+    function typeText(text, el, speed=24, callback){
+      el.textContent = '';
+      let i = 0;
+      const chars = [...text];
+      function step(){
+        if(i < chars.length){
+          el.textContent += chars[i];
+          i++;
+          el.parentElement.scrollTop = el.parentElement.scrollHeight;
+          setTimeout(step, speed + (Math.random()*18 - 8));
+        } else {
+          if(callback) callback();
+        }
+      }
+      step();
+    }
+
+    // ---------- Modal open ----------
+    openLetterBtn.addEventListener('click', ()=>{
+      const idx = Math.floor(Math.random()*letters.length);
+      openModalWithLetter(letters[idx]);
+    });
+
+    function openModalWithLetter(text){
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      // inject name substitution
+      const currentName = toNameEl.textContent;
+      const treated = text.replace(/\bSayang\b/gi, currentName);
+      typeText(treated, typewriterText, 18, ()=> {
+        // update preview summary
+        typedPreview.textContent = treated.split('\n').slice(0,3).join(' ').slice(0,220) + (treated.length>220 ? '...' : '');
+      });
+      // visual flourish
+      startFloating(12, 4200);
+      spawnConfetti(22);
+    }
+
+    closeModal.addEventListener('click', ()=> {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    });
+
+    // close on Escape
+    document.addEventListener('keydown', (e)=> {
+      if(e.key === 'Escape' && modal.classList.contains('open')) {
+        closeModal.click();
+      }
+    });
+
+    // ---------- Floating effects (hearts & letters) ----------
+    let floatTimers = [];
+    function startFloating(burst=8, interval=3200){
+      createFloatingBurst(burst);
+      const id = setInterval(()=> createFloatingBurst(burst), interval);
+      floatTimers.push(id);
+      setTimeout(()=> {
+        clearInterval(id);
+        floatTimers = floatTimers.filter(x=>x!==id);
+      }, 23000);
+    }
+
+    function createFloatingBurst(n=8){
+      for(let i=0;i<n;i++){
+        const el = document.createElement('div');
+        if(Math.random() < 0.66){
+          el.className = 'heart';
+          el.innerText = ['💖','💕','💗','💓','💞','💘'][Math.floor(Math.random()*6)];
+          el.style.fontSize = (12 + Math.random()*28) + 'px';
+        } else {
+          el.className = 'letter';
+          el.innerText = '✉️';
+          el.style.fontSize = (18 + Math.random()*18) + 'px';
+        }
+        const left = (10 + Math.random()*80);
+        el.style.left = left + 'vw';
+        const delay = Math.random()*600;
+        const duration = 3000 + Math.random()*5000;
+        el.style.animationDelay = delay + 'ms';
+        el.style.animationDuration = duration + 'ms';
+        floatLayer.appendChild(el);
+        setTimeout(()=> el.remove(), duration + delay + 200);
+      }
+    }
+
+    // sparkle background
+    setInterval(()=> {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.innerText = '✨';
+      s.style.left = (6 + Math.random()*88) + 'vw';
+      s.style.top = (8 + Math.random()*70) + 'vh';
+      const dur = 900 + Math.random()*1200;
+      s.style.animationDuration = dur + 'ms';
+      document.body.appendChild(s);
+      setTimeout(()=> s.remove(), dur+120);
+    }, 900);
+
+    // ---------- Confetti ----------
+    function spawnConfetti(count=30){
+      const colors = ['#ff6fa0','#ffd166','#ff9ec4','#ffd1f0','#d1b3ff','#ffb3c6'];
+      for(let i=0;i<count;i++){
+        const e = document.createElement('div');
+        e.className = 'confetti';
+        e.style.left = (Math.random()*100) + 'vw';
+        e.style.background = colors[Math.floor(Math.random()*colors.length)];
+        e.style.width = (6 + Math.random()*10) + 'px';
+        e.style.height = (10 + Math.random()*20) + 'px';
+        e.style.borderRadius = (Math.random()*5) + 'px';
+        const d = 1400 + Math.random()*2600;
+        e.style.animationDuration = d + 'ms';
+        e.style.top = - (10 + Math.random()*40) + 'vh';
+        document.body.appendChild(e);
+        setTimeout(()=> e.remove(), d + 200);
+      }
+    }
+
+    confettiBtn.addEventListener('click', ()=> spawnConfetti(48));
+
+    // ---------- Fireworks (simple colorful bursts) ----------
+    function fireworksBurst(xPerc=50, yPerc=40, count=18){
+      // spawn many small sparks radiating outward
+      for(let i=0;i<count;i++){
+        const spark = document.createElement('div');
+        spark.className = 'confetti';
+        spark.style.left = xPerc + 'vw';
+        spark.style.top = yPerc + 'vh';
+        const size = (4 + Math.random()*10);
+        spark.style.width = size + 'px';
+        spark.style.height = (size*1.6) + 'px';
+        const colors = ['#ffd166','#ff6fa0','#ffd1f0','#ff9ec4','#c0a0ff'];
+        spark.style.background = colors[Math.floor(Math.random()*colors.length)];
+        const dur = 900 + Math.random()*1200;
+        spark.style.animationName = 'confettiFirework';
+        spark.style.animationDuration = dur + 'ms';
+        spark.style.transform = `translate(${(-30 + Math.random()*60)}vw, ${(-10 + Math.random()*-60)}vh) rotate(${Math.random()*720}deg)`;
+        document.body.appendChild(spark);
+        setTimeout(()=> spark.remove(), dur + 60);
+      }
+    }
+    // dynamic keyframes for firework style (we will not create new keyframes; confettiFall suffices visually)
+
+    // ---------- Music controls ----------
+    let isPlaying = false;
+    musicToggle.addEventListener('click', ()=> {
+      if(bgAudio.paused){
+        bgAudio.play().catch(()=> {
+          alert('Autoplay diblokir. Tekan lagi untuk memutar musik.');
+        });
+        musicToggle.innerText = '⏸️ Hentikan Musik';
+        isPlaying = true;
+      } else {
+        bgAudio.pause();
+        musicToggle.innerText = '▶️ Putar Musik';
+        isPlaying = false;
+      }
+    });
+
+    // volume bind
+    vol.addEventListener('input', (e)=> bgAudio.volume = parseFloat(e.target.value));
+    bgAudio.volume = parseFloat(vol.value || 0.22);
+
+    // ---------- Teddy interactions ----------
+    teddyCard.addEventListener('click', ()=> {
+      // animate teddy slightly
+      teddyCard.animate([
+        { transform: 'translateY(0) scale(1)' },
+        { transform: 'translateY(-8px) scale(1.02) rotate(-2deg)' },
+        { transform: 'translateY(0) scale(1)' }
+      ], {duration:420, easing:'ease-out'});
+
+      // spawn hearts & confetti & small sound
+      createFloatingBurst(12);
+      spawnConfetti(26);
+      fireworksBurst(48 + Math.random()*8, 36 + Math.random()*8, 18);
+
+      // tiny audio blip
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(880, ctx.currentTime);
+        g.gain.setValueAtTime(0.0001, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.01);
+        o.connect(g); g.connect(ctx.destination);
+        o.start();
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.26);
+        o.stop(ctx.currentTime + 0.28);
+      } catch(e){}
+    });
+
+    // ---------- Copy link ----------
+    copyLink.addEventListener('click', ()=> {
+      const u = new URL(location.href);
+      u.searchParams.set('to', toNameEl.textContent);
+      navigator.clipboard.writeText(u.toString()).then(()=> {
+        alert('Tautan berhasil disalin! Kirim ke pasanganmu 💞');
+      }).catch(()=> alert('Gagal menyalin. Silakan salin secara manual.'));
+    });
+
+    // ---------- Full screen toggle ----------
+    openFull.addEventListener('click', ()=>{
+      if(!document.fullscreenElement){
+        document.documentElement.requestFullscreen().catch(()=>{});
+      } else {
+        document.exitFullscreen().catch(()=>{});
+      }
+    });
+
+    // ---------- Save modal as PNG (SVG foreignObject method) ----------
+    downloadBtn.addEventListener('click', async ()=>{
+      const modalCard = document.querySelector('.modal-card');
+      if(!modalCard) return alert('Modal tidak tersedia.');
+      const rect = modalCard.getBoundingClientRect();
+      const clone = modalCard.cloneNode(true);
+      // remove interactive elements to avoid focus outlines
+      clone.querySelectorAll('button,input,textarea').forEach(n => n.remove());
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS,'svg');
+      svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+      svg.setAttribute('width', rect.width);
+      svg.setAttribute('height', rect.height);
+      const foreign = document.createElementNS(svgNS,'foreignObject');
+      foreign.setAttribute('width','100%'); foreign.setAttribute('height','100%');
+      foreign.appendChild(clone);
+      svg.appendChild(foreign);
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svg);
+      const blob = new Blob([svgStr], {type:'image/svg+xml;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = function(){
+        const canvas = document.createElement('canvas');
+        canvas.width = rect.width * 2;
+        canvas.height = rect.height * 2;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0,0,canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob((b)=>{
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(b);
+          a.download = 'surat-cinta.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }, 'image/png', 0.95);
+      };
+      img.onerror = function(){
+        alert('Maaf, browser ini tidak mendukung penyimpanan gambar via metode ini.');
+      };
+      img.src = url;
+    });
+
+    // ---------- Save draft (add custom text to letters) ----------
+    saveDraft.addEventListener('click', ()=>{
+      const t = customMsg.value.trim();
+      if(!t) return alert('Silakan tulis pesan terlebih dahulu.');
+      letters.push(t + '\n\nDengan cinta.');
+      customMsg.value = '';
+      alert('Pesan ditambahin ke koleksi surat💌');
+    });
+    clearDraft.addEventListener('click', ()=> customMsg.value = '');
+
+    // ---------- Apply name ----------
+    applyNameBtn.addEventListener('click', ()=>{
+      const n = inputTo.value.trim();
+      if(!n) return alert('Masukin nama dulu ya.');
+      setRecipient(n);
+      // update preview summary
+      typedPreview.textContent = `Halo ${n}, ini surat kecil yang aku buat biar kamu semangat. Tekan Buka Surat untuk membaca pesan lengkapnya 💖`;
+      // update URL param without reloading
+      const u = new URL(location.href);
+      u.searchParams.set('to', n);
+      window.history.replaceState({}, '', u.toString());
+    });
+
+    // ---------- Save Card button (screenshot) ----------
+    saveBtn.addEventListener('click', ()=>{
+      // try to open modal with a random letter then auto-download after typed
+      const idx = Math.floor(Math.random()*letters.length);
+      openModalWithLetter(letters[idx]);
+      // download button visible in modal for convenience
+    });
+
+    // ---------- Send button (rain & fireworks) ----------
+    sendBtn.addEventListener('click', ()=>{
+      // play audio gently
+      if(bgAudio.paused) {
+        bgAudio.play().catch(()=>{});
+        musicToggle.innerText = '⏸️ Hentikan Musik';
+      }
+      // lots of hearts and confetti
+      startFloating(22, 900);
+      spawnConfetti(80);
+      fireworksBurst(48, 36, 28);
+      // small celebratory note
+      alert('Kejutan dikirim! Semoga membuat hatinya meleleh 🥺💖');
+    });
+
+    // ---------- Simple persistence: store letters in localStorage ----------
+    (function restoreLetters(){
+      try{
+        const saved = localStorage.getItem('luv_letters_v1');
+        if(saved){
+          const arr = JSON.parse(saved);
+          if(Array.isArray(arr) && arr.length) {
+            letters.push(...arr.slice(0,6));
+          }
+        }
+      }catch(e){}
+    })();
+
+    // ---------- Save custom letters to localStorage on unload ----------
+    window.addEventListener('beforeunload', ()=>{
+      try{
+        const userAdded = letters.slice(defaultLetters.length, defaultLetters.length + 10);
+        localStorage.setItem('luv_letters_v1', JSON.stringify(userAdded));
+      }catch(e){}
+    });
+
+    // ---------- Initial gentle float on load ----------
+    window.addEventListener('load', ()=> {
+      startFloating(8, 3500);
+    });
+
+    // ---------- Accessibility tweaks ----------
+    // make modal focus trap and focus first actionable item if opened
+    modal.addEventListener('transitionend', ()=> {
+      if(modal.classList.contains('open')) {
+        closeModal.focus();
+      }
+    });
+
+    // ---------- Bonus: create quick letter flight (for direct send) ----------
+    function quickLetterFlight(){
+      const el = document.createElement('div');
+      el.style.position='fixed';
+      el.style.left='12vw';
+      el.style.bottom='18vh';
+      el.style.fontSize='40px';
+      el.textContent='💌';
+      el.style.zIndex=9999;
+      document.body.appendChild(el);
+      el.animate([
+        { transform:'translate(0,0) scale(0.6)', opacity:0 },
+        { transform:'translate(38vw,-18vh) scale(1.1)', opacity:1, offset:0.45 },
+        { transform:'translate(86vw,-38vh) scale(0.8)', opacity:0, offset:1 }
+      ], { duration: 2800, easing:'cubic-bezier(.2,.8,.2,1)'});
+      setTimeout(()=> el.remove(), 3100);
+    }
+
+    // optional: call quickLetterFlight when user clicks save image
+    document.getElementById('saveBtn').addEventListener('click', quickLetterFlight);
+
+    // ---------- end of script ----------
+  </script>
+</body>
+</html>
